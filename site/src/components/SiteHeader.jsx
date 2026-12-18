@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { asset } from '../lib/asset';
 import { navItems } from '../data/content';
 import { setMobileMenuOpen, toggleMobileMenu } from '../store/uiSlice';
-import { BurgerIcon, ChevronDown } from './Icons';
+import { BurgerIcon, ChevronDown, Logo } from './Icons';
 
 export default function SiteHeader() {
   const dispatch = useDispatch();
@@ -15,20 +14,17 @@ export default function SiteHeader() {
   return (
     <header className="site-header" id="site-header">
       <div className="container site-header__inner">
-        <a className="site-header__logo" href="#top" aria-label="Drupal-coder — на главную" onClick={closeMenu}>
-          <img src={asset('img/drupal-coder.svg')} alt="Drupal-coder" width="156" height="27" />
-        </a>
+        <Logo onClick={closeMenu} />
 
         <nav className="nav" aria-label="Основная навигация">
           <ul className="nav__list">
             {navItems.map((item, index) => {
-              const isActive = index === 0;
               const hasChildren = Boolean(item.children?.length);
               return (
                 <li
                   key={item.id}
                   className={`nav__item${hasChildren ? ' nav__item--has-children' : ''}${
-                    isActive ? ' nav__item--active' : ''
+                    index === 0 ? ' nav__item--active' : ''
                   }`}
                 >
                   <a className="nav__link" href={item.href}>
@@ -53,6 +49,10 @@ export default function SiteHeader() {
             })}
           </ul>
         </nav>
+
+        <a className="site-header__cta" href="#contacts">
+          Подобрать кофе
+        </a>
 
         <button
           type="button"

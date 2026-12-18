@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { asset } from '../lib/asset';
 import { stats } from '../data/content';
 import SiteHeader from './SiteHeader';
+import { ArrowRightIcon } from './Icons';
 
 export default function Hero() {
   const videoRef = useRef(null);
@@ -9,12 +10,11 @@ export default function Hero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return undefined;
-    // В некоторых браузерах autoplay может не сработать до явного play().
     const tryPlay = () => {
       const promise = video.play();
       if (promise && typeof promise.catch === 'function') {
         promise.catch(() => {
-          /* Если автозапуск запрещён — останется тёмный фон */
+          /* Если автозапуск запрещён — останется постер и тёмный фон */
         });
       }
     };
@@ -33,10 +33,11 @@ export default function Hero() {
         loop
         playsInline
         preload="auto"
+        poster={asset('media/hero-poster.jpg')}
         aria-hidden="true"
         tabIndex="-1"
       >
-        <source src={asset('video/video.mp4')} type="video/mp4" />
+        <source src={asset('media/video/coffee-bg.mp4')} type="video/mp4" />
       </video>
       <div className="hero__overlay" aria-hidden="true" />
 
@@ -44,37 +45,35 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__copy">
+          <p className="eyebrow hero__eyebrow">
+            <span className="eyebrow__dot" aria-hidden="true" />
+            Кофейная обжарка · Москва
+          </p>
           <h1 className="hero__title">
-            Поддержка
+            Кофе, который
             <br />
-            сайтов на Drupal
+            помнит дату обжарки
           </h1>
           <p className="hero__subtitle">
-            Сопровождение и поддержка сайтов
-            <br className="hero__br" /> на CMS Drupal любых версий и запущенности
+            Обжариваем микролотами в Москве и отправляем по России в первые сутки. Помогаем выбрать
+            вкус, помол и рецепт — даже если вы варите кофе первый раз.
           </p>
-          <a className="hero__btn" href="#tariffs">
-            Тарифы
-          </a>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="#collection">
+              Выбрать кофе
+              <ArrowRightIcon />
+            </a>
+            <a className="btn btn--ghost" href="#process">
+              Как мы обжариваем
+            </a>
+          </div>
         </div>
 
-        <ul className="hero__stats" aria-label="Drupal-coder в цифрах">
+        <ul className="hero__stats" aria-label="ПАР в цифрах">
           {stats.map((stat) => (
-            <li key={stat.value} className={`stat${stat.hasCup ? ' stat--first' : ''}`}>
-              <div className="stat__value">
-                <span>{stat.value}</span>
-                {stat.hasCup && (
-                  <img
-                    className="stat__cup"
-                    src={asset('img/cup.png')}
-                    alt=""
-                    width="59"
-                    height="58"
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-              <p className="stat__label">{stat.label}</p>
+            <li key={stat.value} className="hero-stat">
+              <span className="hero-stat__value">{stat.value}</span>
+              <span className="hero-stat__label">{stat.label}</span>
             </li>
           ))}
         </ul>

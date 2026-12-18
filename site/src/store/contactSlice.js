@@ -106,7 +106,7 @@ export const submitContact = createAsyncThunk(
 
       dispatch(submitSucceeded(formId));
       try {
-        window.localStorage.removeItem(`drupal-coder:draft:${formId}`);
+        window.localStorage.removeItem(`par-coffee:draft:${formId}`);
       } catch {
         /* localStorage может быть недоступен */
       }

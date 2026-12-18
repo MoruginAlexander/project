@@ -1,9 +1,9 @@
 {
-  "name": "drupal-coder-landing",
+  "name": "par-coffee-landing",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Адаптивный лендинг «Поддержка сайтов на Drupal» (проект по ТЗ)",
+  "description": "Лендинг кофейной обжарки «ПАР» на React",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,7 +11,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@fontsource/montserrat": "^5.1.0",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
     "@reduxjs/toolkit": "^2.3.0",
     "jquery": "^3.7.1",
     "react": "^18.3.1",

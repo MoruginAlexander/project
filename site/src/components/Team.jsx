@@ -1,11 +1,24 @@
 import { asset } from '../lib/asset';
 import { team } from '../data/content';
+import { ArrowRightIcon } from './Icons';
 
 export default function Team() {
   return (
     <section className="team" id="team">
       <div className="container">
-        <h2 className="section-title section-title--center team__title">Команда</h2>
+        <div className="section-head section-head--center">
+          <div>
+            <p className="eyebrow eyebrow--center">
+              <span className="eyebrow__dot" aria-hidden="true" />
+              Команда
+            </p>
+            <h2 className="section-title">Люди, которые жарят ваш кофе</h2>
+          </div>
+          <p className="section-head__lead section-head__lead--center">
+            Нас пятеро, и каждый отвечает за свой этап: закупку зерна, обжарку, качество, обучение и
+            заботу о гостях.
+          </p>
+        </div>
 
         <ul className="team__grid">
           {team.map((member) => (
@@ -13,7 +26,7 @@ export default function Team() {
               <div className="member__photo-wrap">
                 <img
                   className="member__photo"
-                  src={asset(`img/${member.photo}`)}
+                  src={asset(`media/${member.photo}`)}
                   alt={`${member.name} — ${member.role}`}
                   width="300"
                   height="300"
@@ -26,8 +39,9 @@ export default function Team() {
         </ul>
 
         <div className="team__actions">
-          <a className="team__btn" href="#team">
-            Вся команда
+          <a className="btn btn--outline" href="#contacts">
+            Прийти в гости
+            <ArrowRightIcon />
           </a>
         </div>
       </div>

@@ -1,13 +1,12 @@
 import Hero from '../components/Hero';
 import Advantages from '../components/Advantages';
-import Support from '../components/Support';
-import Expertise from '../components/Expertise';
-import Tariffs from '../components/Tariffs';
-import DevTasks from '../components/DevTasks';
+import Process from '../components/Process';
+import Pricing from '../components/Pricing';
+import Workshops from '../components/Workshops';
 import Team from '../components/Team';
-import Cases from '../components/Cases';
+import Products from '../components/Products';
 import Reviews from '../components/Reviews';
-import Clients from '../components/Clients';
+import Partners from '../components/Partners';
 import Faq from '../components/Faq';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
@@ -19,16 +18,13 @@ export default function Home() {
       <Hero />
       <main>
         <Advantages />
-        <div className="support-expertise">
-          <Support />
-          <Expertise />
-        </div>
-        <Tariffs />
-        <DevTasks />
+        <Process />
+        <Pricing />
+        <Workshops />
         <Team />
-        <Cases />
+        <Products />
         <Reviews />
-        <Clients />
+        <Partners />
         <Faq />
         <ContactSection />
       </main>

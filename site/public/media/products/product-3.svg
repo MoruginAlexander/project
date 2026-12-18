@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <circle cx="322" cy="266" r="204" fill="#C9DDE0"/>
+  <circle cx="132" cy="124" r="42" fill="#E4572E" opacity=".85"/>
+  <path d="M176 410h292l18 64H158l18-64Z" fill="#1E1512" opacity=".12"/>
+  <ellipse cx="300" cy="424" rx="136" ry="22" fill="#1E1512" opacity=".15"/>
+  <!-- coffee bag -->
+  <path d="M208 118l24-26h136l24 26v296l-24 18H232l-24-18V118Z" fill="#284A52"/>
+  <path d="M208 118h184" stroke="#1E1512" stroke-width="10"/>
+  <path d="M232 92h136" stroke="#1E1512" stroke-width="10" stroke-linecap="round"/>
+  <rect x="246" y="164" width="108" height="160" rx="14" fill="#F7F1E7"/>
+  <circle cx="300" cy="212" r="28" fill="#E4572E"/>
+  <path d="M286 212c8-12 20-12 28 0-8 12-20 12-28 0Z" fill="#F7F1E7"/>
+  <path d="M270 264h60M278 282h44M284 300h32" stroke="#1E1512" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <circle cx="300" cy="368" r="10" fill="#0F2C32"/>
+  <!-- cup beside -->
+  <path d="M420 320h112v34c0 34-24 56-56 56s-56-22-56-56v-34Z" fill="#E4572E"/>
+  <path d="M532 334h14c16 0 24 10 24 24s-8 22-24 22h-18" stroke="#E4572E" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="476" cy="320" rx="56" ry="14" fill="#7A3A1D"/>
+  <g stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".75">
+    <path d="M456 288c-12-18 14-28 2-48"/>
+    <path d="M494 288c-12-18 14-28 2-48"/>
+  </g>
+  <g fill="#3E261A"><ellipse cx="150" cy="376" rx="20" ry="14" transform="rotate(-24 150 376)"/><ellipse cx="548" cy="248" rx="16" ry="11" transform="rotate(30 548 248)"/></g>
+</svg>

@@ -12,7 +12,7 @@ import {
 import { SpinnerIcon } from './Icons';
 import Captcha from './Captcha';
 
-const DRAFT_PREFIX = 'drupal-coder:draft:';
+const DRAFT_PREFIX = 'par-coffee:draft:';
 
 function readDraft(formId) {
   try {
@@ -116,7 +116,7 @@ export default function ContactForm({ formId, idPrefix }) {
       className={`contact-form contact-form--${idPrefix}`}
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Форма заявки на поддержку сайта"
+      aria-label="Форма заявки на подбор кофе"
     >
       <div className="form-field">
         <label className="visually-hidden" htmlFor={nameId}>
@@ -197,13 +197,13 @@ export default function ContactForm({ formId, idPrefix }) {
 
       <div className="form-field">
         <label className="visually-hidden" htmlFor={commentId}>
-          Ваш комментарий
+          Комментарий и вкусовые предпочтения
         </label>
         <textarea
           id={commentId}
           name="comment"
           className="form-input form-textarea"
-          placeholder="Ваш комментарий"
+          placeholder="Комментарий: что любите пить и как завариваете?"
           rows="4"
           value={values.comment}
           onChange={handleChange('comment')}
@@ -264,14 +264,15 @@ export default function ContactForm({ formId, idPrefix }) {
             <span>Отправляем...</span>
           </>
         ) : (
-          <span>Свяжитесь с нами</span>
+          <span>Отправить заявку</span>
         )}
       </button>
 
       <div className="form-messages" aria-live="polite">
         {status === 'success' && (
           <p className="form-message form-message--success" role="status">
-            Спасибо! Заявка успешно отправлена. Наш менеджер свяжется с вами в ближайшее время.
+            Спасибо! Заявка отправлена. Мы ответим в течение рабочего дня и поможем собрать первую
+            корзину.
           </p>
         )}
         {status === 'error' && error && (

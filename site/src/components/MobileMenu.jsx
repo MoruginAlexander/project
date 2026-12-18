@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import $ from 'jquery';
-import { navItems } from '../data/content';
+import { brand, navItems } from '../data/content';
 import { setMobileMenuOpen } from '../store/uiSlice';
 import { ChevronDown } from './Icons';
 
@@ -9,48 +9,47 @@ export default function MobileMenu() {
   const dispatch = useDispatch();
   const isOpen = useSelector((state) => state.ui.mobileMenuOpen);
   const panelRef = useRef(null);
-  const innerRef = useRef(null);
   const previousFocusRef = useRef(null);
   const [openSub, setOpenSub] = useState(null);
-  const [current, setCurrent] = useState('support');
 
   const items = useMemo(
     () =>
       navItems.map((item, index) => ({
         ...item,
-        active: index === 0,
+        number: String(index + 1).padStart(2, '0'),
       })),
     [],
   );
 
-  // Открытие/закрытие панели и анимация подменю через jQuery.
+  // Открытие/закрытие панели и подменю анимируются через jQuery.
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return undefined;
     const $panel = $(panel);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reduceMotion ? 0 : 320;
+    const duration = reduceMotion ? 0 : 340;
 
     const getPanelHeight = () => {
-      const bar = document.getElementById('site-header');
-      const barHeight = bar ? bar.getBoundingClientRect().height : 56;
-      return Math.max(260, Math.min(window.innerHeight * 0.8, window.innerHeight - barHeight - 96));
+      const header = document.getElementById('site-header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 64;
+      return Math.max(260, window.innerHeight - headerHeight);
     };
 
     if (isOpen) {
       previousFocusRef.current = document.activeElement;
       document.body.classList.add('menu-open');
-      setOpenSub('admin');
+      setOpenSub('coffee');
       $panel.stop(true, true).show();
       if (reduceMotion) {
         $panel.css({ height: getPanelHeight() });
       } else {
         $panel.css({ height: 0 }).animate({ height: getPanelHeight() }, duration);
       }
+
       const focusTimer = window.setTimeout(() => {
         const firstLink = panel.querySelector('a, button');
         if (firstLink) firstLink.focus({ preventScroll: true });
-      }, 40);
+      }, 60);
 
       const handleKey = (event) => {
         if (event.key === 'Escape') dispatch(setMobileMenuOpen(false));
@@ -77,21 +76,20 @@ export default function MobileMenu() {
         $panel.stop(true, true).animate({ height: 0 }, duration, () => $panel.hide());
       }
     }
-    if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+    if (previousFocusRef.current) {
       const burger = document.querySelector('.burger');
-      (burger || previousFocusRef.current).focus({ preventScroll: true });
+      if (burger) burger.focus({ preventScroll: true });
+      previousFocusRef.current = null;
     }
     return undefined;
   }, [isOpen, dispatch]);
 
-  // Плавное раскрытие/сворачивание вложенных списков (jQuery slideToggle).
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration = reduceMotion ? 0 : 260;
-    const subs = panel.querySelectorAll('.mobile-menu__sub');
-    subs.forEach((sub) => {
+    panel.querySelectorAll('.mobile-menu__sub').forEach((sub) => {
       const $sub = $(sub);
       const shouldOpen = isOpen && sub.dataset.sub === openSub;
       if (shouldOpen && !$sub.is(':visible')) {
@@ -102,6 +100,10 @@ export default function MobileMenu() {
     });
   }, [openSub, isOpen]);
 
+  useEffect(() => {
+    if (isOpen) setOpenSub((prev) => prev || 'coffee');
+  }, [isOpen]);
+
   useEffect(
     () => () => {
       document.body.classList.remove('menu-open');
@@ -109,78 +111,76 @@ export default function MobileMenu() {
     [],
   );
 
-  const handleLinkClick = (event, item) => {
-    if (item.children?.length) {
-      event.preventDefault();
-      setOpenSub((prev) => (prev === item.id ? null : item.id));
-      return;
-    }
-    setCurrent(item.id);
-    dispatch(setMobileMenuOpen(false));
+  const handleToggleSub = (id) => {
+    setOpenSub((prev) => (prev === id ? null : id));
   };
 
   return (
-    <>
-      <div
-        className={`mobile-menu__backdrop${isOpen ? ' is-open' : ''}`}
-        aria-hidden="true"
-        onClick={() => dispatch(setMobileMenuOpen(false))}
-      />
-      <nav
-        id="mobile-menu"
-        className="mobile-menu"
-        ref={panelRef}
-        style={{ display: 'none' }}
-        aria-label="Мобильная навигация"
-        aria-hidden={!isOpen}
-      >
-        <div className="mobile-menu__inner" ref={innerRef}>
-          <ul className="mobile-menu__list">
-            {items.map((item) => {
-              const expanded = openSub === item.id;
-              const hasChildren = Boolean(item.children?.length);
-              return (
-                <li key={item.id} className="mobile-menu__item">
-                  {hasChildren ? (
-                    <button
-                      type="button"
-                      className={`mobile-menu__link mobile-menu__toggle${expanded ? ' is-expanded' : ''}`}
-                      aria-expanded={expanded}
-                      onClick={(event) => handleLinkClick(event, item)}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown className="mobile-menu__chevron" />
-                    </button>
-                  ) : (
-                    <a
-                      className={`mobile-menu__link${item.active || current === item.id ? ' is-active' : ''}`}
-                      href={item.href}
-                      onClick={(event) => handleLinkClick(event, item)}
-                    >
-                      {item.label}
-                    </a>
-                  )}
-                  {hasChildren && (
-                    <ul className="mobile-menu__sub" data-sub={item.id}>
-                      {item.children.map((child) => (
-                        <li key={child.label} className="mobile-menu__sub-item">
-                          <a
-                            className="mobile-menu__sub-link"
-                            href={child.href}
-                            onClick={() => dispatch(setMobileMenuOpen(false))}
-                          >
-                            {child.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+    <nav
+      id="mobile-menu"
+      className="mobile-menu"
+      ref={panelRef}
+      style={{ display: 'none' }}
+      aria-label="Мобильная навигация"
+      aria-hidden={!isOpen}
+    >
+      <div className="mobile-menu__inner">
+        <ul className="mobile-menu__list">
+          {items.map((item) => {
+            const hasChildren = Boolean(item.children?.length);
+            const expanded = openSub === item.id && hasChildren;
+            return (
+              <li key={item.id} className="mobile-menu__item">
+                {hasChildren ? (
+                  <button
+                    type="button"
+                    className={`mobile-menu__link mobile-menu__toggle${expanded ? ' is-expanded' : ''}`}
+                    aria-expanded={expanded}
+                    onClick={() => handleToggleSub(item.id)}
+                  >
+                    <span className="mobile-menu__num">{item.number}</span>
+                    <span className="mobile-menu__label">{item.label}</span>
+                    <ChevronDown className="mobile-menu__chevron" />
+                  </button>
+                ) : (
+                  <a
+                    className="mobile-menu__link"
+                    href={item.href}
+                    onClick={() => dispatch(setMobileMenuOpen(false))}
+                  >
+                    <span className="mobile-menu__num">{item.number}</span>
+                    <span className="mobile-menu__label">{item.label}</span>
+                  </a>
+                )}
+                {hasChildren && (
+                  <ul className="mobile-menu__sub" data-sub={item.id}>
+                    {item.children.map((child) => (
+                      <li key={child.label} className="mobile-menu__sub-item">
+                        <a
+                          className="mobile-menu__sub-link"
+                          href={child.href}
+                          onClick={() => dispatch(setMobileMenuOpen(false))}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mobile-menu__footer">
+          <p className="mobile-menu__footer-title">Обжарочный цех и кофейня</p>
+          <p>{brand.address}</p>
+          <p>{brand.hours}</p>
+          <a className="mobile-menu__phone" href={brand.phoneHref}>
+            {brand.phone}
+          </a>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 }

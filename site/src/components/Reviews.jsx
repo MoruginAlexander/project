@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
-import { asset } from '../lib/asset';
 import { reviews } from '../data/content';
-import { ChevronLeft, ChevronRight } from './Icons';
+import { ChevronLeft, ChevronRight, StarIcon } from './Icons';
 
 const pad = (value) => String(value).padStart(2, '0');
 
@@ -29,101 +28,102 @@ export default function Reviews() {
     }
   };
 
-  const handleTouchStart = (event) => {
-    touchStartX.current = event.changedTouches[0].clientX;
-  };
-
-  const handleTouchEnd = (event) => {
-    if (touchStartX.current === null) return;
-    const delta = event.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(delta) > 45) {
-      if (delta < 0) goNext();
-      else goPrev();
-    }
-    touchStartX.current = null;
-  };
-
   return (
     <section className="reviews" id="reviews">
-      <img
-        className="reviews__watermark"
-        src={asset('img/d-watermark.svg')}
-        alt=""
-        aria-hidden="true"
-      />
-      <div className="container reviews__container">
-        <h2 className="section-title section-title--center reviews__title">Отзывы</h2>
+      <div className="container">
+        <div className="reviews__head">
+          <p className="eyebrow eyebrow--light eyebrow--center">
+            <span className="eyebrow__dot" aria-hidden="true" />
+            Отзывы гостей
+          </p>
+          <h2 className="section-title section-title--light">Что говорят о ПАР</h2>
+        </div>
 
         <div
           className="reviews__stage"
           role="region"
           aria-roledescription="карусель"
-          aria-label="Отзывы клиентов"
+          aria-label="Отзывы гостей"
           tabIndex={0}
           onKeyDown={handleKeyDown}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          onTouchStart={(event) => {
+            touchStartX.current = event.changedTouches[0].clientX;
+          }}
+          onTouchEnd={(event) => {
+            if (touchStartX.current === null) return;
+            const delta = event.changedTouches[0].clientX - touchStartX.current;
+            if (Math.abs(delta) > 45) {
+              if (delta < 0) goNext();
+              else goPrev();
+            }
+            touchStartX.current = null;
+          }}
         >
-          <div className="reviews__sheet reviews__sheet--back" aria-hidden="true" />
-          <div className="reviews__sheet reviews__sheet--middle" aria-hidden="true" />
+          <button
+            type="button"
+            className="reviews__arrow reviews__arrow--prev"
+            onClick={goPrev}
+            aria-label="Предыдущий отзыв"
+          >
+            <ChevronLeft />
+          </button>
 
           <article className="reviews__card" aria-live="polite">
-            <h3 className="visually-hidden">Отзыв клиента: {review.logoAlt}</h3>
+            <span className="reviews__quote" aria-hidden="true">
+              “
+            </span>
+            <h3 className="visually-hidden">Отзыв гостя: {review.name}</h3>
             <div className="reviews__content" key={index}>
-              <div className="reviews__logo-wrap">
-                <img
-                  className="reviews__logo"
-                  src={asset(`img/${review.logo}`)}
-                  alt={review.logoAlt}
-                />
+              <div className="reviews__stars" role="img" aria-label={`Оценка ${review.rating} из 5`}>
+                {Array.from({ length: 5 }).map((_, starIndex) => (
+                  <StarIcon key={starIndex} filled={starIndex < review.rating} />
+                ))}
               </div>
-              <p className="reviews__text">{review.text}</p>
-              <p className="reviews__author">
-                {review.author}
-                {review.link && (
-                  <>
-                    {' '}
-                    <a
-                      className="reviews__link"
-                      href={review.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {review.link}
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className="reviews__controls">
-              <button
-                type="button"
-                className="reviews__arrow"
-                onClick={goPrev}
-                aria-label="Предыдущий отзыв"
-              >
-                <ChevronLeft />
-              </button>
-              <div
-                className="reviews__counter"
-                role="group"
-                aria-label={`Отзыв ${index + 1} из ${total}`}
-              >
-                <span className="reviews__counter-current">{pad(index + 1)}</span>
-                <span className="reviews__counter-sep"> / </span>
-                <span className="reviews__counter-total">{pad(total)}</span>
-              </div>
-              <button
-                type="button"
-                className="reviews__arrow"
-                onClick={goNext}
-                aria-label="Следующий отзыв"
-              >
-                <ChevronRight />
-              </button>
+              <blockquote className="reviews__text">{review.text}</blockquote>
+              <footer className="reviews__author">
+                <span className="reviews__avatar" aria-hidden="true">
+                  {review.initials}
+                </span>
+                <span className="reviews__author-info">
+                  <strong>{review.name}</strong>
+                  <span>{review.meta}</span>
+                </span>
+              </footer>
             </div>
           </article>
+
+          <button
+            type="button"
+            className="reviews__arrow reviews__arrow--next"
+            onClick={goNext}
+            aria-label="Следующий отзыв"
+          >
+            <ChevronRight />
+          </button>
+        </div>
+
+        <div className="reviews__footer">
+          <div className="reviews__dots" role="group" aria-label="Выбор отзыва">
+            {reviews.map((item, dotIndex) => (
+              <button
+                key={item.name}
+                type="button"
+                aria-label={`Отзыв ${dotIndex + 1}: ${item.name}`}
+                aria-current={dotIndex === index ? 'true' : undefined}
+                className={`reviews__dot${dotIndex === index ? ' is-active' : ''}`}
+                onClick={() => setIndex(dotIndex)}
+              />
+            ))}
+          </div>
+          <div
+            className="reviews__counter"
+            role="group"
+            aria-label={`Отзыв ${index + 1} из ${total}`}
+          >
+            <span className="reviews__counter-current">{pad(index + 1)}</span>
+            <span className="reviews__counter-sep"> / </span>
+            <span className="reviews__counter-total">{pad(total)}</span>
+          </div>
         </div>
       </div>
     </section>

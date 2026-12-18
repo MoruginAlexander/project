@@ -216,12 +216,13 @@ export default function ContactModal() {
         </button>
 
         <div className="modal__head">
-          <p className="modal__eyebrow">Drupal-coder</p>
+          <p className="modal__eyebrow">ПАР · кофейная обжарка</p>
           <h2 className="modal__title" id="modal-title">
-            Свяжитесь с нами
+            Подберём кофе под ваш вкус
           </h2>
           <p className="modal__subtitle">
-            Оставьте заявку — персональный менеджер свяжется с вами и ответит на все вопросы.
+            Оставьте контакты — ответим в течение рабочего дня, поможем выбрать зерно и помол под ваш
+            способ заваривания.
           </p>
         </div>
 

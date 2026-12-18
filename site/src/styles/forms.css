@@ -1,4 +1,4 @@
-/* ============ CONTACT FORM (dark theme, shared by page + modal) ============ */
+/* ====== Формы (тёмная кофейная тема) ====== */
 
 .contact-form {
   display: flex;
@@ -15,12 +15,12 @@
   width: 100%;
   height: 52px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 3px;
+  border: 1px solid rgba(255, 248, 238, 0.2);
+  border-radius: 14px;
   outline: none;
-  background: rgba(255, 255, 255, 0.025);
-  color: #ffffff;
-  font-family: inherit;
+  background: rgba(255, 248, 238, 0.045);
+  color: var(--cream);
+  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
@@ -28,22 +28,23 @@
 }
 
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 248, 238, 0.58);
   opacity: 1;
 }
 
 .form-input:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 248, 238, 0.36);
 }
 
 .form-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(241, 77, 52, 0.35);
+  border-color: var(--amber);
+  background: rgba(255, 248, 238, 0.07);
+  box-shadow: 0 0 0 3px rgba(242, 166, 90, 0.2);
 }
 
 .form-input.has-error {
-  border-color: #ff7a66;
-  background: rgba(255, 100, 80, 0.06);
+  border-color: #ff9c8a;
+  background: rgba(255, 120, 96, 0.07);
 }
 
 .form-input:disabled {
@@ -52,19 +53,19 @@
 }
 
 .form-textarea {
-  height: 126px;
-  min-height: 110px;
-  padding: 14px 16px;
-  line-height: 1.5;
+  height: 122px;
+  min-height: 104px;
+  padding: 13px 16px;
+  line-height: 1.55;
   resize: vertical;
 }
 
 .form__error {
-  margin: 5px 0 0;
+  margin: 5px 2px 0;
   font-size: 11px;
-  font-weight: 500;
-  line-height: 1.35;
-  color: #ff8a76;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffab9b;
 }
 
 .form-consent {
@@ -74,7 +75,7 @@
 .form-consent__label {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 11px;
   cursor: pointer;
 }
 
@@ -84,8 +85,8 @@
   width: 20px;
   height: 20px;
   margin: 1px 0 0;
-  border: 2px solid #ffffff;
-  border-radius: 3px;
+  border: 1.5px solid rgba(255, 248, 238, 0.55);
+  border-radius: 6px;
   background: transparent;
   cursor: pointer;
   appearance: none;
@@ -105,13 +106,13 @@
   top: 1px;
   width: 5px;
   height: 10px;
-  border: solid #ffffff;
+  border: solid var(--cream);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
 
 .form-checkbox.has-error {
-  border-color: #ff7a66;
+  border-color: #ff9c8a;
 }
 
 .form-checkbox:disabled {
@@ -121,25 +122,25 @@
 
 .form-consent__text {
   font-size: 11px;
-  line-height: 1.45;
-  color: #d3d3dd;
+  line-height: 1.55;
+  color: rgba(255, 248, 238, 0.74);
 }
 
 .form__link {
-  color: var(--accent);
+  color: var(--amber);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .form__link:hover {
-  color: #ff775f;
+  color: var(--cream);
 }
 
 .form-required {
   color: var(--accent);
 }
 
-/* ============ CAPTCHA ============ */
+/* ====== Капча ====== */
 
 .captcha-wrap {
   margin: 0 0 12px;
@@ -154,7 +155,7 @@
   height: 72px;
   padding: 0 12px;
   border: 1px solid #d3d3d3;
-  border-radius: 3px;
+  border-radius: 6px;
   outline: none;
   background: #f9f9f9;
   box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.08);
@@ -169,12 +170,12 @@
 }
 
 .captcha:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(241, 77, 52, 0.4);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 2px rgba(242, 166, 90, 0.45);
 }
 
 .captcha--error {
-  border-color: #ff7a66;
+  border-color: #ff9c8a;
 }
 
 .captcha__control {
@@ -192,7 +193,7 @@
   width: 24px;
   height: 24px;
   border: 2px solid #c1c1c1;
-  border-radius: 2px;
+  border-radius: 3px;
   background: #ffffff;
   transition: border-color 0.2s ease;
 }
@@ -249,7 +250,7 @@
   margin-top: 4px;
 }
 
-/* ============ SUBMIT + MESSAGES ============ */
+/* ====== Кнопка отправки и сообщения ====== */
 
 .form-submit {
   display: flex;
@@ -261,19 +262,19 @@
   margin-top: 2px;
   padding: 0 18px;
   border: 0;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--accent);
-  color: #ffffff;
-  font-size: 11.5px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.7px;
   line-height: 1.2;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .form-submit:hover:not(:disabled) {
   background: var(--accent-dark);
+  transform: translateY(-1px);
 }
 
 .form-submit:disabled {
@@ -294,28 +295,26 @@
 .form-message {
   margin: 0;
   font-size: 12px;
-  font-weight: 500;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .form-message--success {
-  color: #8ee6a0;
+  color: #b7e0a1;
 }
 
 .form-message--error {
-  color: #ff927f;
+  color: #ffab9b;
 }
 
-/* Модальная форма чуть компактнее, чтобы помещалась на экранах ноутбуков */
 .contact-form--modal .form-input {
   height: 48px;
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .contact-form--modal .form-textarea {
-  height: 92px;
-  min-height: 84px;
-  padding-top: 12px;
+  height: 88px;
+  min-height: 80px;
+  padding-top: 11px;
 }
 
 .contact-form--modal .form-field {
@@ -324,14 +323,4 @@
 
 .contact-form--modal .form-submit {
   min-height: 50px;
-}
-
-@media (min-width: 992px) {
-  .contact-form--page .form-input {
-    height: 52px;
-  }
-
-  .contact-form--page .form-textarea {
-    height: 126px;
-  }
 }

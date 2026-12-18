@@ -2,14 +2,20 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
-import '@fontsource/montserrat/cyrillic-400.css';
-import '@fontsource/montserrat/latin-400.css';
-import '@fontsource/montserrat/cyrillic-500.css';
-import '@fontsource/montserrat/latin-500.css';
-import '@fontsource/montserrat/cyrillic-600.css';
-import '@fontsource/montserrat/latin-600.css';
-import '@fontsource/montserrat/cyrillic-700.css';
-import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/unbounded/cyrillic-500.css';
+import '@fontsource/unbounded/latin-500.css';
+import '@fontsource/unbounded/cyrillic-600.css';
+import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/unbounded/cyrillic-700.css';
+import '@fontsource/unbounded/latin-700.css';
+import '@fontsource/manrope/cyrillic-400.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/cyrillic-500.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/cyrillic-600.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/cyrillic-700.css';
+import '@fontsource/manrope/latin-700.css';
 import './styles/index.css';
 
 import { store } from './store';
