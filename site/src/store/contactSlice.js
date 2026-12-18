@@ -1,7 +1,9 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
+// Боевой endpoint Formspree для заявок с лендинга.
+// При необходимости переопределяется переменной окружения VITE_FORM_ENDPOINT.
 export const FORM_ENDPOINT =
-  import.meta.env.VITE_FORM_ENDPOINT || 'https://jsonplaceholder.typicode.com/posts';
+  import.meta.env.VITE_FORM_ENDPOINT || 'https://formspree.io/f/xvkrbavl';
 
 const emptyValues = {
   name: '',

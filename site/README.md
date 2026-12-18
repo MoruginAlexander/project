@@ -49,14 +49,15 @@ npm run lint     # проверка кода ESLint
 
 ## Настройка формы
 
-По умолчанию форма отправляет POST-запрос на демо-эндпоинт
-`https://jsonplaceholder.typicode.com/posts` (принимает JSON и отвечает `201`, удобно для проверки успешной отправки).
+Форма отправляет POST-запрос (JSON, `Accept: application/json`) на боевой Formspree-эндпоинт:
 
-Чтобы подключить реальный сервис форм (Formspree, Getform, FormSubmit и т. п.), создайте файл `site/.env` (или `.env.production`) и укажите endpoint:
-
-```env
-VITE_FORM_ENDPOINT=https://formspree.io/f/ваш-идентификатор
 ```
+https://formspree.io/f/xvkrbavl
+```
+
+Адрес задан значением по умолчанию в `src/store/contactSlice.js` и используется как на GitHub Pages, так и локально. При необходимости его можно переопределить переменной окружения `VITE_FORM_ENDPOINT` — в файле `site/.env` или в переменных репозитория GitHub (`Settings → Secrets and variables → Actions → Variables`). Пример есть в `site/.env.example`.
+
+Один и тот же endpoint принимает заявки и из нижней формы (`form: "page"`), и из модального окна (`form: "modal"`).
 
 Полезная нагрузка запроса:
 
